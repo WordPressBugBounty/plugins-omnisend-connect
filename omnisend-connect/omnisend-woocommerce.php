@@ -3,7 +3,7 @@
  * Plugin Name: Omnisend for WooCommerce
  * Plugin URI: https://www.omnisend.com
  * Description: 150,000+ ecommerce stores use Omnisend to sell more stuff to more people. Send newsletters & SMS and build email lists with popups.
- * Version: 1.19.3
+ * Version: 1.20.0
  * Requires PHP: 7.4
  * Author: Omnisend
  * Author URI: https://www.omnisend.com
@@ -363,4 +363,24 @@ function omnisend_add_allowed_redirect_hosts( $domains ) {
 	}
 
 	return $domains;
+}
+
+add_action( 'admin_init', 'omnisend_add_privacy_policy_content' );
+function omnisend_add_privacy_policy_content() {
+	if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+		return;
+	}
+
+	$content =
+		'<p>' . esc_html__( 'The Omnisend for WooCommerce plugin syncs your store customers and store data to Omnisend for email and SMS marketing purposes. Depending on your store setup, this may include a customer’s email address, phone number, first and last name, billing and shipping address details, order and purchase history, and the products and categories they interact with.', 'omnisend-woocommerce' ) . '</p>' .
+		'<p>' . esc_html__( 'This data is transmitted to and stored by Omnisend, a third-party service, and is retained there according to Omnisend’s data retention practices for as long as your contact record exists. Existing customers and orders are synced to Omnisend after the plugin is connected, and contacts are also created or updated when customers register, log in, update their profile, or place an order.', 'omnisend-woocommerce' ) . '</p>' .
+		'<p>' . esc_html__( 'At checkout, optional newsletter and SMS opt-in checkboxes record a customer’s marketing consent before it is sent to Omnisend. The plugin also loads an Omnisend tracking snippet that sets cookies in visitors’ browsers to identify contacts and track their activity on the store, including browsing, cart contents, and purchases for abandoned cart recovery.', 'omnisend-woocommerce' ) . '</p>' .
+		'<p>' . sprintf(
+			/* translators: 1: Omnisend Privacy Policy URL, 2: Omnisend Terms of Use URL */
+			esc_html__( 'You have the right to request access to, export of, or deletion of your personal data. For details on how Omnisend processes personal data and how to exercise these rights, see Omnisend’s Privacy Policy at %1$s and Terms of Use at %2$s.', 'omnisend-woocommerce' ),
+			'<a href="https://www.omnisend.com/privacy/" target="_blank">https://www.omnisend.com/privacy/</a>',
+			'<a href="https://www.omnisend.com/terms" target="_blank">https://www.omnisend.com/terms</a>'
+		) . '</p>';
+
+	wp_add_privacy_policy_content( 'Omnisend for WooCommerce', wp_kses_post( $content ) );
 }
