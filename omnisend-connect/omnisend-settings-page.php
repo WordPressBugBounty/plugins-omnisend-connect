@@ -29,11 +29,6 @@ function omnisend_show_settings_page() {
 		return;
 	}
 
-	if ( get_option( 'omnisend_initial_sync', null ) == null ) {
-		Omnisend_Manager_Assistant::init_sync();
-		update_option( 'omnisend_initial_sync', gmdate( DATE_ATOM, time() ) );
-	}
-
 	display_settings();
 }
 

@@ -3,7 +3,7 @@
  * Plugin Name: Omnisend for WooCommerce
  * Plugin URI: https://www.omnisend.com
  * Description: 150,000+ ecommerce stores use Omnisend to sell more stuff to more people. Send newsletters & SMS and build email lists with popups.
- * Version: 1.20.0
+ * Version: 1.21.0
  * Requires PHP: 7.4
  * Author: Omnisend
  * Author URI: https://www.omnisend.com
@@ -53,11 +53,9 @@ define( 'OMNISEND_EVENTS_TRACKING_URL', OMNISEND_APP_URL . '/woocommerce/events/
 define( 'OMNISEND_LANDING_PAGE_CONTENT_URL', OMNISEND_APP_URL . '/REST/woocommerce/plugin/content' );
 
 require_once 'manager/class-omnisend-logger.php';
-require_once 'manager/class-omnisend-manager-assistant.php';
 require_once 'manager/class-omnisend-helper.php';
 require_once 'manager/class-omnisend-empty-required-fields-exception.php';
 require_once 'manager/class-omnisend-manager.php';
-require_once 'manager/class-omnisend-sync-manager.php';
 require_once 'manager/class-omnisend-server-session.php';
 require_once 'manager/class-omnisend-user-storage.php';
 require_once 'manager/class-omnisend-contact-resolver.php';
@@ -72,7 +70,6 @@ require_once 'manager/class-omnisend-disconnect-service.php';
 require_once 'model/class-omnisend-product.php';
 require_once 'model/class-omnisend-cart.php';
 require_once 'model/class-omnisend-cart-event.php';
-require_once 'model/class-omnisend-category.php';
 require_once 'model/class-omnisend-sync.php';
 require_once 'model/class-omnisend-connection-error.php';
 /*Include Ajax classes & functions*/
@@ -88,10 +85,6 @@ require_once 'omnisend-logs.php';
 require_once 'omnisend-woocommerce-hooks.php';
 /*Include WooCommerce hooks*/
 require_once 'omnisend-rebuild-cart.php';
-/* Include repository classes */
-require_once 'class-omnisend-sync-stats.php';
-require_once 'class-omnisend-all-sync-stats.php';
-require_once 'class-omnisend-sync-stats-repository.php';
 /* Include views */
 require_once 'view/settings/api-access-notice.php';
 require_once 'view/settings/api-bad-status-notice.php';
@@ -238,11 +231,6 @@ function omnisend_activation( $plugin ) {
  * @return array
  */
 function omnisend_cron_schedules( $schedules ) {
-	$schedules['omnisend_every_two_minutes'] = array(
-		'interval' => 60 * 2,
-		'display'  => __( 'Every 2 minutes', 'omnisend-woocommerce' ),
-	);
-
 	$schedules['omnisend_every_five_minutes'] = array(
 		'interval' => 60 * 5,
 		'display'  => __( 'Every 5 minutes', 'omnisend-woocommerce' ),

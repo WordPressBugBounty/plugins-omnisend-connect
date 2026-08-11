@@ -7,13 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$omnisend_product = '';
-
 class Omnisend_Manager {
-
-	const HTTP_STATUS_CODES_TO_RETRY_POST_IN_PUT = array( 400, 404, 409, 422 );
-	const VERB_POST                              = 'POST';
-	const VERB_PUT                               = 'PUT';
 
 	/**
 	 * @return bool
@@ -29,121 +23,6 @@ class Omnisend_Manager {
 		}
 
 		return true;
-	}
-
-	public static function push_category_to_omnisend( $term_id ) {
-		if ( ! self::is_setup() ) {
-			return;
-		}
-
-		$category = Omnisend_Category::create_from_id( $term_id );
-		if ( ! $category ) {
-			Omnisend_Logger::log( 'warn', 'categories', '', "Unable to push category #$term_id to Omnisend. One or more required fields are empty or invalid" );
-			return;
-		}
-
-		$verbs_to_try = Omnisend_Sync::was_category_synced_before( $category->id ) ? array( self::VERB_PUT, self::VERB_POST ) : array( self::VERB_POST, self::VERB_PUT );
-		foreach ( $verbs_to_try as $verb ) {
-			$api_url     = $verb == self::VERB_POST ? OMNISEND_API_URL . '/v3/categories' : OMNISEND_API_URL . '/v3/categories/' . $category->id;
-			$curl_result = Omnisend_Helper::omnisend_api( $api_url, $verb, $category->to_array() );
-
-			if ( $curl_result['code'] >= 200 && $curl_result['code'] < 300 ) {
-				Omnisend_Logger::log( 'info', 'categories', $api_url, "Category #$category->id was successfully pushed to Omnisend." );
-				Omnisend_Sync_Stats_Repository::count_item( 'categories' );
-				Omnisend_Sync::mark_category_sync_as_synced( $category->id );
-				return;
-			}
-
-			if ( in_array( $curl_result['code'], self::HTTP_STATUS_CODES_TO_RETRY_POST_IN_PUT ) ) {
-				continue;
-			}
-
-			if ( $curl_result['code'] == 403 ) {
-				Omnisend_Logger::log( 'warn', 'categories', $api_url, "Unable to push category #$category->id to Omnisend. You don't have rights to push categories." );
-				break;
-			}
-
-			Omnisend_Logger::log( 'warn', 'categories', $api_url, "Unable to push category #$category->id to Omnisend. May be server error. {$curl_result['response']}" );
-			break;
-		}
-
-		Omnisend_Sync::mark_category_sync_as_error( $category->id );
-	}
-
-	public static function delete_category_from_omnisend( $id ) {
-		$api_key = get_option( 'omnisend_api_key', null );
-		if ( ! empty( $api_key ) ) {
-			$link        = OMNISEND_API_URL . '/v3/categories/' . $id;
-			$curl_result = Omnisend_Helper::omnisend_api( $link, 'DELETE', array() );
-			if ( $curl_result['code'] >= 400 ) {
-				Omnisend_Logger::log( 'warn', 'categories', $link, 'Unable to remove category #' . $id . ' from Omnisend.' );
-			}
-			return $curl_result['response'];
-		}
-	}
-
-	public static function push_product_to_omnisend( $product_id = '', $put = 0, $iter = 0 ) {
-		global $omnisend_product;
-		$api_key = get_option( 'omnisend_api_key', null );
-		if ( ! empty( $api_key ) ) {
-			$prepared_product = Omnisend_Product::create( $product_id );
-			// If all required fields are set, push product to Omnisend.
-			if ( $prepared_product ) {
-				if ( ! $prepared_product->published ) {
-					Omnisend_Logger::info( "Skip product #{$prepared_product->productID} sync, because it is not 'published'" );
-					return;
-				}
-
-				$prepared_product = Omnisend_Helper::clean_model_from_empty_fields( $prepared_product );
-				$last_sync        = get_post_meta( $product_id, Omnisend_Sync::FIELD_NAME, true );
-				if ( $omnisend_product != $prepared_product ) {
-					if ( $put == 1 || ( ! empty( $last_sync ) && $last_sync != Omnisend_Sync::STATUS_ERROR && $put == 0 ) ) {
-						$put = 1;
-						// If product already exists - try to update.
-						$link        = OMNISEND_API_URL . '/v3/products/' . $product_id;
-						$curl_result = Omnisend_Helper::omnisend_api( $link, 'PUT', $prepared_product );
-					} else {
-						$put         = 0;
-						$link        = OMNISEND_API_URL . '/v3/products';
-						$curl_result = Omnisend_Helper::omnisend_api( $link, 'POST', $prepared_product );
-					}
-
-					if ( $curl_result['code'] >= 200 && $curl_result['code'] < 300 ) {
-						Omnisend_Logger::log( 'info', 'products', $link, 'Product #' . $product_id . ' was successfully pushed to Omnisend.' );
-						update_post_meta( $product_id, Omnisend_Sync::FIELD_NAME, gmdate( DATE_ATOM, time() ) );
-						Omnisend_Sync_Stats_Repository::count_item( 'products' );
-						$omnisend_product = $prepared_product;
-					} elseif ( $curl_result['code'] == 403 ) {
-						Omnisend_Logger::log( 'warn', 'products', $link, 'Unable to push product #' . $product_id . " to Omnisend. You don't have rights to push products." );
-					} elseif ( $curl_result['code'] == 400 || $curl_result['code'] == 404 || $curl_result['code'] == 422 ) {
-						if ( $iter == 0 ) {
-							// Try another way.
-							self::push_product_to_omnisend( $product_id, $put + 1, $iter + 1 );
-						} else {
-							Omnisend_Logger::log( 'warn', 'products', $link, 'Unable to push product #' . $product_id . ' to Omnisend.' . $curl_result['response'] );
-							if ( empty( $last_sync ) ) {
-								update_post_meta( $product_id, Omnisend_Sync::FIELD_NAME, Omnisend_Sync::STATUS_ERROR );
-							}
-						}
-					} else {
-						Omnisend_Logger::log( 'warn', 'products', $link, 'Unable to push product #' . $product_id . ' to Omnisend. May be server error. ' . $curl_result['response'] );
-					}
-				}
-			} else {
-				$message = 'Unable to push product #' . $product_id . ' to Omnisend. One or more required fields are empty or invalid';
-				Omnisend_Logger::log( 'warn', 'products', '', $message );
-			}
-		}
-	}
-
-	public static function delete_product_from_omnisend( $id ) {
-		$api_key = get_option( 'omnisend_api_key', null );
-		if ( ! empty( $api_key ) ) {
-			$link        = OMNISEND_API_URL . '/v3/products/' . $id;
-			$curl_result = Omnisend_Helper::omnisend_api( $link, 'DELETE', array() );
-
-			return $curl_result['response'];
-		}
 	}
 
 	public static function update_account_info( $data = '' ) {

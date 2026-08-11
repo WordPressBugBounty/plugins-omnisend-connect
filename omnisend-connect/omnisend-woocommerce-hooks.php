@@ -9,37 +9,6 @@ defined( 'ABSPATH' ) || exit;
 
 $picker_product_set = false;
 
-/* PRODUCTS */
-
-add_action( 'woocommerce_new_product', 'omnisend_on_product_change', 100, 1 );
-add_action( 'woocommerce_update_product', 'omnisend_on_product_change', 100, 1 );
-add_action( 'trash_product', 'omnisend_product_delete' );
-
-/**
- * Product create or update
- *
- * @param int $post_id Product ID.
- */
-function omnisend_on_product_change( $post_id ) {
-	Omnisend_Logger::hook();
-	remove_action( 'woocommerce_update_product', 'omnisend_on_product_change' );
-	if ( Omnisend_Helper::is_woocommerce_plugin_activated() ) {
-		Omnisend_Manager::push_product_to_omnisend( $post_id );
-	}
-}
-
-/**
- * Product create or update
- *
- * @param int $post_id Product ID.
- */
-function omnisend_product_delete( $post_id ) {
-	Omnisend_Logger::hook();
-	if ( Omnisend_Helper::is_woocommerce_plugin_activated() ) {
-		Omnisend_Manager::delete_product_from_omnisend( $post_id );
-	}
-}
-
 /* Product page - add Product Picker */
 add_action( 'woocommerce_after_single_product', 'omnisend_product_picker', 5 );
 function omnisend_product_picker() {
@@ -48,36 +17,6 @@ function omnisend_product_picker() {
 	if ( ! $picker_product_set ) {
 		$picker_product_set = true;
 		Omnisend_Product::product_picker();
-	}
-}
-
-/* PRODUCT CATEGORIES */
-
-add_action( 'edited_product_cat', 'omnisend_on_category_change', 10, 2 );
-add_action( 'create_product_cat', 'omnisend_on_category_change', 10, 2 );
-add_action( 'delete_product_cat', 'omnisend_category_delete', 10, 1 );
-
-/**
- * Category create or update
- *
- * @param int $term_id Category ID.
- */
-function omnisend_on_category_change( $term_id ) {
-	Omnisend_Logger::hook();
-	remove_action( 'edited_product_cat', 'omnisend_on_category_change' );
-	Omnisend_Manager::push_category_to_omnisend( $term_id );
-}
-
-/**
- * Category create or update
- *
- * @param int $post_id Category ID.
- */
-function omnisend_category_delete( $post_id ) {
-	Omnisend_Logger::hook();
-	if ( Omnisend_Helper::is_woocommerce_plugin_activated() ) {
-		Omnisend_Sync::delete_category_meta_data( $post_id );
-		Omnisend_Manager::delete_category_from_omnisend( $post_id );
 	}
 }
 

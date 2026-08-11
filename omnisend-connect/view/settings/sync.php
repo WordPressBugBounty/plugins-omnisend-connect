@@ -8,11 +8,6 @@
 defined( 'ABSPATH' ) || exit;
 
 function omnisend_show_sync() {
-	$all_sync_stats = ( new Omnisend_Sync_Stats_Repository() )->get_all_stats();
-	$show_error     = omnisend_has_sync_stats_error( $all_sync_stats );
-	$show_skipped   = omnisend_has_sync_stats_skipped( $all_sync_stats );
-
-	omnisend_handle_sync_page_actions();
 	?>
 
 	<div class="settings-page">
@@ -24,162 +19,14 @@ function omnisend_show_sync() {
 			<div class="settings-main-content">
 				<div class="omnisend-settings-card">
 				<h3>Sync Status</h3>
-				<div class="omnisend-content-body">
-					Your store data is automatically synced with Omnisend. The chart below displays the current sync status.
-				</div>
-				<div class="sync-stats">
-					<table class="wp-list-table widefat fixed striped posts">
-				<thead>
-				<tr>
-					<td>Data type</td>
-					<td class="fixed_date">Successfully synced</td>
-					<td>Total</td>
-					<td>Pending</td>
-					<?php
-					if ( $show_error ) {
-						echo '<td>Error</td>';
-					}
-					?>
-					<?php
-					if ( $show_skipped ) {
-						echo '<td>Skipped</td>';
-					}
-					?>
-				</tr>
-				</thead>
-				<tr>
-					<td>Products</td>
-					<td id="product-sync-success-count"><?php echo esc_html( $all_sync_stats->products->synced ); ?></td>
-					<td id="product-sync-total-count"><?php echo esc_html( $all_sync_stats->products->total ); ?></td>
-					<?php
-					if ( $all_sync_stats->products->not_synced > 0 ) {
-						echo '<td id="product-sync-pending-count" class="omnisend-warn">' . esc_html( $all_sync_stats->products->not_synced ) . '</td>';
-					} else {
-						echo '<td id="product-sync-pending-count">' . esc_html( $all_sync_stats->products->not_synced ) . '</td>';
-					}
-					?>
-					<?php
-					if ( $show_error ) {
-						if ( $all_sync_stats->products->error > 0 ) {
-							echo '<td id="product-sync-error-count" class="omnisend-warn">' . esc_html( $all_sync_stats->products->error ) . '</td>';
-						} else {
-							echo '<td id="product-sync-error-count">' . esc_html( $all_sync_stats->products->error ) . '</td>';
-						}
-					}
-					?>
-					<?php
-					if ( $show_skipped ) {
-						echo '<td id="product-sync-skipped-count">' . esc_html( $all_sync_stats->products->skipped ) . '</td>';
-					}
-					?>
-				</tr>
-				<tr>
-					<td>Categories</td>
-					<td id="category-sync-success-count"><?php echo esc_html( $all_sync_stats->categories->synced ); ?></td>
-					<td id="category-sync-total-count"><?php echo esc_html( $all_sync_stats->categories->total ); ?></td>
-					<?php
-					if ( $all_sync_stats->categories->not_synced > 0 ) {
-						echo '<td id="category-sync-pending-count" class="omnisend-warn">' . esc_html( $all_sync_stats->categories->not_synced ) . '</td>';
-					} else {
-						echo '<td id="category-sync-pending-count">' . esc_html( $all_sync_stats->categories->not_synced ) . '</td>';
-					}
-					?>
-					<?php
-					if ( $show_error ) {
-						if ( $all_sync_stats->categories->error > 0 ) {
-							echo '<td id="category-sync-error-count" class="omnisend-warn">' . esc_html( $all_sync_stats->categories->error ) . '</td>';
-						} else {
-							echo '<td id="category-sync-error-count">' . esc_html( $all_sync_stats->categories->error ) . '</td>';
-						}
-					}
-					?>
-					<?php
-					if ( $show_skipped ) {
-						echo '<td id="category-sync-skipped-count">' . esc_html( $all_sync_stats->categories->skipped ) . '</td>';
-					}
-					?>
-				</tr>
-					</table>
-				</div>
 				<div class="omnisend-content-body" style="margin-top: 20px; padding: 15px; background-color: #e7f3ff; border-left: 4px solid #2271b1;">
 					<p style="margin: 0;">
-						<strong>ℹ️ Note:</strong> We’re gradually moving data syncing from the plugin to our backend side. Contacts and orders now sync via the WooCommerce API, so their sync status is no longer shown here. Syncing continues automatically. If you notice any issues, please contact our support team.
+						<strong>ℹ️ Note:</strong> Your store data - contacts, orders, products and categories - is now synced with Omnisend automatically through the WooCommerce API on our backend, so it is no longer sent from the plugin and sync status is not shown here. Syncing continues automatically. Learn more in <a href="https://support.omnisend.com/en/articles/1636174-connect-your-woocommerce-wordpress-store-to-omnisend#h_95b645acde" target="_blank" rel="noopener noreferrer">our help article</a>. If you notice any issues, please contact our support team.
 					</p>
 				</div>
-				<?php
-				omnisend_display_sync_actions( $all_sync_stats );
-				?>
 			</div>
 			</div>
 		</div>
 	</div>
 	<?php
 }
-
-function omnisend_handle_sync_page_actions() {
-	if ( ! isset( $_POST['action'] ) ) {
-		return;
-	}
-
-	check_ajax_referer( 'omnisend-sync-action' );
-
-	switch ( $_POST['action'] ) {
-		case 'omnisend_init_resync':
-			Omnisend_Sync_Manager::start_resync_all_with_error_or_skipped();
-			break;
-	}
-}
-
-function omnisend_has_sync_stats_error( $sync_stats ) {
-	if ( $sync_stats->products->error ) {
-		return true;
-	}
-	if ( $sync_stats->categories->error ) {
-		return true;
-	}
-
-	return false;
-}
-
-function omnisend_has_sync_stats_skipped( $sync_stats ) {
-	if ( $sync_stats->products->skipped ) {
-		return true;
-	}
-	if ( $sync_stats->categories->skipped ) {
-		return true;
-	}
-
-	return false;
-}
-
-function omnisend_has_sync_stats_not_synced( $sync_stats ) {
-	if ( $sync_stats->products->not_synced ) {
-		return true;
-	}
-	if ( $sync_stats->categories->not_synced ) {
-		return true;
-	}
-
-	return false;
-}
-
-function omnisend_display_sync_actions( $all_sync_stats ) {
-	if ( ! omnisend_has_sync_stats_error( $all_sync_stats ) && ! omnisend_has_sync_stats_skipped( $all_sync_stats ) && ! omnisend_has_sync_stats_not_synced( $all_sync_stats ) ) {
-		return;
-	}
-	?>
-	<div class="omnisend-sync-actions">
-		<div class="omnisend-content-body">
-			Resync store data from Pending, Error or Skipped columns.
-		</div>
-		<div class="omnisend-sync-actions-content">
-			<form method="post">
-				<?php wp_nonce_field( 'omnisend-sync-action' ); ?>
-				<input type="hidden" name="action" value="omnisend_init_resync"/>
-				<button type="submit" class="omnisend-primary-button">Resync</button>
-			</form>
-		</div>
-	</div>
-	<?php
-}
-

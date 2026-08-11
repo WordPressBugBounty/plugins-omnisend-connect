@@ -122,7 +122,6 @@ function omnisend_connect_account( WP_REST_Request $request ) {
 
 	Omnisend_Logger::info( 'API KEY saved.' );
 	Omnisend_Manager::update_account_info();
-	Omnisend_Manager_Assistant::init_sync();
 
 	return array( 'success' => true );
 }
