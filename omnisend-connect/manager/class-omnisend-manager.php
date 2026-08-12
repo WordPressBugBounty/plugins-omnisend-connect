@@ -31,17 +31,16 @@ class Omnisend_Manager {
 			if ( $data == '' ) {
 				$data = Omnisend_Helper::get_account_info();
 			}
-			$account_id  = get_option( 'omnisend_account_id', null );
-			$link        = OMNISEND_API_URL . '/v3/accounts/' . $account_id;
+			$link        = OMNISEND_APP_URL . '/woocommerce/shop-info';
 			$curl_result = Omnisend_Helper::omnisend_api( $link, 'POST', $data );
 			if ( $curl_result['code'] >= 200 && $curl_result['code'] < 300 ) {
-				Omnisend_Logger::log( 'info', 'account', $link, 'Account information has been updated.' );
+				Omnisend_Logger::log( 'info', 'shop_info', $link, 'Shop info has been updated.' );
 			} elseif ( $curl_result['code'] == 403 ) {
-				Omnisend_Logger::log( 'warn', 'account', $link, 'Unable to update account information' );
+				Omnisend_Logger::log( 'warn', 'shop_info', $link, 'Unable to update shop info' );
 			} elseif ( $curl_result['code'] == 400 || $curl_result['code'] == 404 || $curl_result['code'] == 422 ) {
-				Omnisend_Logger::log( 'warn', 'account', $link, 'Unable to update account information. ' . $curl_result['response'] );
+				Omnisend_Logger::log( 'warn', 'shop_info', $link, 'Unable to update shop info. ' . $curl_result['response'] );
 			} else {
-				Omnisend_Logger::log( 'warn', 'account', $link, 'Unable to update account information. May be server error. ' . $curl_result['response'] );
+				Omnisend_Logger::log( 'warn', 'shop_info', $link, 'Unable to update shop info. May be server error. ' . $curl_result['response'] );
 			}
 		}
 	}
@@ -52,7 +51,7 @@ class Omnisend_Manager {
 			return array();
 		}
 
-		$link        = OMNISEND_API_URL . '/v5/brands/current';
+		$link        = OMNISEND_API_URL . '/api/brands/current';
 		$curl_result = Omnisend_Helper::omnisend_api( $link, 'GET' );
 
 		if ( $curl_result['code'] >= 300 ) {

@@ -58,11 +58,20 @@ class Omnisend_Helper {
 			$timeout = 30;
 		}
 
-		$headers = array(
-			'Content-Type'               => 'application/json',
-			OMNISEND_API_KEY_HEADER_NAME => $api_key,
-			OMNISEND_ORIGIN_HEADER_NAME  => OMNISEND_ORIGIN_HEADER_VALUE,
-		);
+		if ( strpos( $link, OMNISEND_API_URL . '/api/' ) === 0 ) {
+			$headers = array(
+				'Content-Type'              => 'application/json',
+				'Authorization'             => 'Omnisend-API-Key ' . $api_key,
+				'Omnisend-Version'          => OMNISEND_API_VERSION,
+				OMNISEND_ORIGIN_HEADER_NAME => OMNISEND_ORIGIN_HEADER_VALUE,
+			);
+		} else {
+			$headers = array(
+				'Content-Type'               => 'application/json',
+				OMNISEND_API_KEY_HEADER_NAME => $api_key,
+				OMNISEND_ORIGIN_HEADER_NAME  => OMNISEND_ORIGIN_HEADER_VALUE,
+			);
+		}
 
 		switch ( $method ) {
 			case 'GET':
@@ -147,13 +156,6 @@ class Omnisend_Helper {
 			$web_server = explode( ' ', sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) )[0];
 		}
 
-		$timeout = ini_get( 'max_execution_time' );
-		if ( $timeout > 10 && $timeout <= 30 ) {
-			$timeout = $timeout - 2;
-		} else {
-			$timeout = 30;
-		}
-
 		$technical_partner = null;
 		if ( isset( $_SERVER['H_PLATFORM'] ) ) {
 			$technical_partner = explode( ' ', sanitize_text_field( wp_unslash( $_SERVER['H_PLATFORM'] ) ) )[0];
@@ -167,8 +169,6 @@ class Omnisend_Helper {
 		$data = array(
 			'website'              => home_url(),
 			'version'              => $omnisend_plugin_version,
-			'timeout'              => $timeout,
-			'createdAt'            => gmdate( DATE_ATOM, time() ),
 			'currency'             => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '',
 			'webserver'            => $web_server,
 			'phpVersion'           => $phpver[0],

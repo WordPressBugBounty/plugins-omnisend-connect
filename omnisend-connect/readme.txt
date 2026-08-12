@@ -5,7 +5,7 @@ Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.21.0
+Stable tag: 1.22.0
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -318,6 +318,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Convert more visitors with highly-targeted landing pages
 
 == Changelog ==
+
+= 1.22.0 =
+
+* Migrated remaining Omnisend API calls off the deprecated /v3 and /v5 endpoints to the date-versioned /api endpoints.
+* Shop information is now sent to the dedicated /woocommerce/shop-info endpoint.
+* Contact marketing consent from checkout is now saved as order meta and synced by Omnisend from the WooCommerce order webhook instead of a direct API call at checkout.
 
 = 1.21.0 =
 

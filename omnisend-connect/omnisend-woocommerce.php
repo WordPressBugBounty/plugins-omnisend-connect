@@ -3,7 +3,7 @@
  * Plugin Name: Omnisend for WooCommerce
  * Plugin URI: https://www.omnisend.com
  * Description: 150,000+ ecommerce stores use Omnisend to sell more stuff to more people. Send newsletters & SMS and build email lists with popups.
- * Version: 1.21.0
+ * Version: 1.22.0
  * Requires PHP: 7.4
  * Author: Omnisend
  * Author URI: https://www.omnisend.com
@@ -42,6 +42,8 @@ define( 'OMNISEND_LOGS_PAGE', 'omnisend-logs' );
 define( 'OMNISEND_SYNC_PAGE', 'omnisend-sync' );
 define( 'OMNISEND_WC_API_APP_NAME', 'Omnisend App' );
 define( 'OMNISEND_API_KEY_HEADER_NAME', 'X-API-KEY' );
+define( 'OMNISEND_API_VERSION', '2026-03-15' );
+define( 'OMNISEND_API_DATE_FORMAT', 'Y-m-d\TH:i:s\Z' );
 define( 'OMNISEND_ORIGIN_HEADER_NAME', 'X-Omnisend-Origin' );
 define( 'OMNISEND_ORIGIN_HEADER_VALUE', 'woocommerce' );
 define( 'OMNISEND_LOGIN_URL', OMNISEND_APP_URL . '/login' );

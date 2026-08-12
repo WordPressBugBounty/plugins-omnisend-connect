@@ -41,47 +41,6 @@ class Omnisend_Checkout_Block_Extend_Woo_Core {
 			$order->add_meta_data( 'marketing_opt_in_consent', 'checkout', true );
 		}
 
-		$order->save();
-		$status_date = gmdate( DATE_ATOM, $order->get_date_created()->getTimestamp() ?? time() );
-		$identifiers = array();
-
-		$phone = $order->get_billing_phone();
-		$email = $order->get_billing_email();
-
-		if ( $email != '' ) {
-			$email_identifier = array(
-				'type'     => 'email',
-				'id'       => $email,
-				'channels' => array(
-					'email' => array(
-						'status'     => $email_consent ? 'subscribed' : 'nonSubscribed',
-						'statusDate' => $status_date,
-					),
-				),
-			);
-
-			array_push( $identifiers, $email_identifier );
-		}
-
-		if ( $phone != '' ) {
-			$phone_identifier = array(
-				'type'     => 'phone',
-				'id'       => $phone,
-				'channels' => array(
-					'sms' => array(
-						'status'     => $sms_consent ? 'subscribed' : 'nonSubscribed',
-						'statusDate' => $status_date,
-					),
-				),
-			);
-
-			array_push( $identifiers, $phone_identifier );
-		}
-
-		if ( count( $identifiers ) === 0 ) {
-			return;
-		}
-
 		$tags = array( 'source: woocommerce' );
 		$tag  = Omnisend_Settings::get_contact_tag_value();
 
@@ -89,12 +48,8 @@ class Omnisend_Checkout_Block_Extend_Woo_Core {
 			$tags[] = $tag;
 		}
 
-		$prepared_contact = array(
-			'identifiers' => $identifiers,
-			'tags'        => $tags,
-		);
+		$order->add_meta_data( 'omnisend_contact_tags', $tags, true );
 
-		$link = OMNISEND_API_URL . '/v3/contacts';
-		Omnisend_Helper::omnisend_api( $link, 'POST', $prepared_contact );
+		$order->save();
 	}
 }

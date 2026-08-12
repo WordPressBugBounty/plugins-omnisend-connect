@@ -138,8 +138,13 @@ class Omnisend_Ajax {
 			return Omnisend_Operation_Status::success();
 		}
 
-		$api_url     = OMNISEND_API_URL . '/v3/contacts';
-		$curl_result = Omnisend_Helper::omnisend_api( $api_url, 'POST', self::generate_contact_payload( $email, $contact_id ) );
+		if ( ! empty( $contact_id ) ) {
+			Omnisend_Contact_Resolver::update_by_email_and_contact_id( $email, $contact_id );
+			return Omnisend_Operation_Status::success();
+		}
+
+		$api_url     = OMNISEND_API_URL . '/api/contacts';
+		$curl_result = Omnisend_Helper::omnisend_api( $api_url, 'POST', self::generate_contact_payload( $email ) );
 		if ( $curl_result['code'] < 200 || $curl_result['code'] >= 300 ) {
 			Omnisend_Logger::log( 'warn', 'contacts', $api_url, 'Unable to push contact ' . $email . ' to Omnisend.' . $curl_result['response'] );
 
@@ -148,18 +153,18 @@ class Omnisend_Ajax {
 		Omnisend_Logger::log( 'info', 'contacts', $api_url, 'Contact ' . $email . ' was successfully pushed to Omnisend.' );
 
 		$response = json_decode( $curl_result['response'], true );
-		if ( empty( $response['contactID'] ) ) {
+		if ( empty( $response['id'] ) ) {
 			Omnisend_Logger::log( 'warn', 'contacts', $api_url, 'Unable to push contact ' . $email . ' to Omnisend. Unexpected API response: ' . $curl_result['response'] );
 
 			return Omnisend_Operation_Status::error( 'Unable to identify contact (api error)' );
 		}
 
-		Omnisend_Contact_Resolver::update_by_email_and_contact_id( $email, $response['contactID'] );
+		Omnisend_Contact_Resolver::update_by_email_and_contact_id( $email, $response['id'] );
 
 		return Omnisend_Operation_Status::success();
 	}
 
-	private static function generate_contact_payload( $email, $contact_id ) {
+	private static function generate_contact_payload( $email ) {
 		$tags = array( 'source: woocommerce' );
 		$tag  = Omnisend_Settings::get_contact_tag_value();
 
@@ -168,14 +173,20 @@ class Omnisend_Ajax {
 		}
 
 		$payload = array(
-			'email'      => $email,
-			'status'     => 'nonSubscribed',
-			'statusDate' => gmdate( DATE_ATOM ),
-			'tags'       => $tags,
+			'identifiers' => array(
+				array(
+					'type'     => 'email',
+					'id'       => $email,
+					'channels' => array(
+						'email' => array(
+							'status'          => 'nonSubscribed',
+							'statusChangedAt' => gmdate( OMNISEND_API_DATE_FORMAT ),
+						),
+					),
+				),
+			),
+			'tags'        => $tags,
 		);
-		if ( $contact_id ) {
-			$payload['contactID'] = $contact_id;
-		}
 		return $payload;
 	}
 }

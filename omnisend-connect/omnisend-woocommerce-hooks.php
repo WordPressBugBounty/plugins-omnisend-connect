@@ -225,45 +225,10 @@ function omnisend_update_contact_status( $order_id ) {
 		return; // consent was not provided.
 	}
 
-	$identifiers = array();
-	$order       = wc_get_order( $order_id );
-	$status_date = gmdate( DATE_ATOM, $order->get_date_created()->getTimestamp() ?? time() );
+	$order = wc_get_order( $order_id );
 
 	$newsletter_enabled = Omnisend_Settings::get_checkout_opt_in_status() === Omnisend_Settings::STATUS_ENABLED && Omnisend_Settings::get_checkout_opt_in_text();
 	$sms_enabled        = Omnisend_Settings::get_checkout_sms_opt_in_status() === Omnisend_Settings::STATUS_ENABLED && Omnisend_Settings::get_checkout_sms_opt_in_text();
-
-	$billing_email = filter_input( INPUT_POST, 'billing_email', FILTER_SANITIZE_EMAIL );
-	$billing_phone = filter_input( INPUT_POST, 'billing_phone', FILTER_SANITIZE_NUMBER_INT );
-
-	if ( $billing_email != '' ) {
-		$email_identifier = array(
-			'type'     => 'email',
-			'id'       => $billing_email,
-			'channels' => array(
-				'email' => array(
-					'status'     => $newsletter_consent ? 'subscribed' : 'nonSubscribed',
-					'statusDate' => $status_date,
-				),
-			),
-		);
-
-		array_push( $identifiers, $email_identifier );
-	}
-
-	if ( $billing_phone != '' ) {
-		$phone_identifier = array(
-			'type'     => 'phone',
-			'id'       => $billing_phone,
-			'channels' => array(
-				'sms' => array(
-					'status'     => $sms_consent ? 'subscribed' : 'nonSubscribed',
-					'statusDate' => $status_date,
-				),
-			),
-		);
-
-		array_push( $identifiers, $phone_identifier );
-	}
 
 	if ( $newsletter_enabled && $newsletter_consent ) {
 		$order->add_meta_data( 'marketing_opt_in_consent', 'checkout', true );
@@ -273,12 +238,6 @@ function omnisend_update_contact_status( $order_id ) {
 		$order->add_meta_data( 'marketing_sms_opt_in_consent', 'checkout', true );
 	}
 
-	$order->save();
-
-	if ( count( $identifiers ) === 0 ) {
-		return;
-	}
-
 	$tags = array( 'source: woocommerce' );
 	$tag  = Omnisend_Settings::get_contact_tag_value();
 
@@ -286,13 +245,9 @@ function omnisend_update_contact_status( $order_id ) {
 		$tags[] = $tag;
 	}
 
-	$prepared_contact = array(
-		'identifiers' => $identifiers,
-		'tags'        => $tags,
-	);
+	$order->add_meta_data( 'omnisend_contact_tags', $tags, true );
 
-	$link = OMNISEND_API_URL . '/v3/contacts';
-	Omnisend_Helper::omnisend_api( $link, 'POST', $prepared_contact );
+	$order->save();
 }
 
 // Add the checkbox field.
