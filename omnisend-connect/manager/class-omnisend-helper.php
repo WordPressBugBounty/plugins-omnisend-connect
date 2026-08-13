@@ -148,6 +148,13 @@ class Omnisend_Helper {
 		return $file_data['ver'] ?? '0.0.0';
 	}
 
+	public static function asset_version( string $relative_path ): string {
+		$file  = plugin_dir_path( OMNISEND_WOO_PLUGIN_FILE ) . $relative_path;
+		$mtime = file_exists( $file ) ? filemtime( $file ) : false;
+
+		return false !== $mtime ? (string) $mtime : self::omnisend_plugin_version();
+	}
+
 	public static function get_account_info() {
 		$omnisend_plugin_version = self::omnisend_plugin_version();
 		preg_match( '#^\d+(\.\d+)*#', defined( 'PHP_VERSION' ) ? PHP_VERSION : phpversion(), $phpver );

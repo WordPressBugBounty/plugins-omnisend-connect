@@ -82,8 +82,9 @@ function omnisend_add_checkout_script() {
 	if ( function_exists( 'is_checkout' ) && is_checkout() ) {
 		Omnisend_Logger::hook();
 		$file_name = 'omnisend-checkout-script.js';
-		$file_path = plugin_dir_url( __FILE__ ) . 'assets/js/' . $file_name . '?' . time();
-		wp_register_script( $file_name, $file_path, array(), '1.0.0', true );
+		$file_path = plugin_dir_url( __FILE__ ) . 'assets/js/' . $file_name;
+		$version   = Omnisend_Helper::asset_version( 'assets/js/' . $file_name );
+		wp_register_script( $file_name, $file_path, array(), $version, true );
 		wp_localize_script(
 			$file_name,
 			'omnisend_checkout_vars',
@@ -92,7 +93,7 @@ function omnisend_add_checkout_script() {
 				'nonce'    => wp_create_nonce( 'omnisend-checkout-script-nonce' ),
 			)
 		);
-		wp_enqueue_script( $file_name, $file_path, array(), '1.0.0', true );
+		wp_enqueue_script( $file_name, $file_path, array(), $version, true );
 	}
 }
 

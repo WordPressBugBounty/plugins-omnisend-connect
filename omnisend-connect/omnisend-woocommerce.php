@@ -3,7 +3,7 @@
  * Plugin Name: Omnisend for WooCommerce
  * Plugin URI: https://www.omnisend.com
  * Description: 150,000+ ecommerce stores use Omnisend to sell more stuff to more people. Send newsletters & SMS and build email lists with popups.
- * Version: 1.22.0
+ * Version: 1.22.1
  * Requires PHP: 7.4
  * Author: Omnisend
  * Author URI: https://www.omnisend.com
@@ -165,23 +165,24 @@ function omnisend_admin_scripts_and_styles() {
 		);
 		wp_enqueue_style(
 			'omnisend-admin-style.css',
-			plugin_dir_url( __FILE__ ) . 'assets/css/omnisend-admin-style.css?' . time(),
+			plugin_dir_url( __FILE__ ) . 'assets/css/omnisend-admin-style.css',
 			array(),
-			'1.0.0'
+			Omnisend_Helper::asset_version( 'assets/css/omnisend-admin-style.css' )
 		);
 		wp_enqueue_style(
 			'roboto.css',
-			plugin_dir_url( __FILE__ ) . 'assets/fonts/roboto/roboto.css?' . time(),
+			plugin_dir_url( __FILE__ ) . 'assets/fonts/roboto/roboto.css',
 			array(),
-			'1.0.0'
+			Omnisend_Helper::asset_version( 'assets/fonts/roboto/roboto.css' )
 		);
 	}
 	// phpcs:enable
 }
 
 function omnisend_register_localize_enqueue_script( $handle, $file, $object_name, $nonce_action ) {
-	$src = plugin_dir_url( __FILE__ ) . $file . '?' . time();
-	wp_register_script( $handle, $src, array(), '1.0.0', true );
+	$src     = plugin_dir_url( __FILE__ ) . $file;
+	$version = Omnisend_Helper::asset_version( $file );
+	wp_register_script( $handle, $src, array(), $version, true );
 	wp_localize_script(
 		$handle,
 		$object_name,
@@ -193,7 +194,7 @@ function omnisend_register_localize_enqueue_script( $handle, $file, $object_name
 		$handle,
 		$src,
 		array(),
-		'1.0.0',
+		$version,
 		true
 	);
 }
@@ -201,10 +202,11 @@ function omnisend_register_localize_enqueue_script( $handle, $file, $object_name
 /*Include front scripts */
 add_action( 'wp_enqueue_scripts', 'omnisend_front_scripts_and_styles' );
 function omnisend_front_scripts_and_styles() {
-	$handle = 'omnisend-front-script.js';
-	$file   = plugin_dir_url( __FILE__ ) . 'assets/js/omnisend-front-script.js?' . time();
+	$handle  = 'omnisend-front-script.js';
+	$file    = plugin_dir_url( __FILE__ ) . 'assets/js/omnisend-front-script.js';
+	$version = Omnisend_Helper::asset_version( 'assets/js/omnisend-front-script.js' );
 
-	wp_register_script( $handle, $file, array(), '1.0.0', true );
+	wp_register_script( $handle, $file, array(), $version, true );
 	wp_localize_script(
 		$handle,
 		'omnisend_woo_data',
@@ -213,7 +215,7 @@ function omnisend_front_scripts_and_styles() {
 			'nonce'    => wp_create_nonce( 'omnisend-front-script-nonce' ),
 		)
 	);
-	wp_enqueue_script( $handle, $file, array(), '1.0.0', true );
+	wp_enqueue_script( $handle, $file, array(), $version, true );
 }
 
 /*After plugin activation - go to settings page*/
