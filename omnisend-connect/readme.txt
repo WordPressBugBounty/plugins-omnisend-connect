@@ -3,9 +3,9 @@ Plugin Name: Email Marketing for WooCommerce by Omnisend
 Contributors: Omnisend
 Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22.1
+Stable tag: 1.22.2
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -318,6 +318,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Convert more visitors with highly-targeted landing pages
 
 == Changelog ==
+
+= 1.22.2 =
+
+* Confirmed compatibility with WordPress 7.1.
 
 = 1.22.1 =
 
