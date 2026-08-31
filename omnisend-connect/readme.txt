@@ -5,7 +5,7 @@ Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22.2
+Stable tag: 1.22.3
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -318,6 +318,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Convert more visitors with highly-targeted landing pages
 
 == Changelog ==
+
+= 1.22.3 =
+
+* Corrected filter hook documentation: `omnisend_cart_checkout_url_item` receives the Omnisend cart line item as its second argument, and the removed `omnisend_contact_data` filter is no longer listed.
 
 = 1.22.2 =
 
