@@ -5,7 +5,7 @@ Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22.3
+Stable tag: 1.22.7
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -18,88 +18,97 @@ Email Marketing, Newsletter, Email Automation, Forms, Pop Up, SMS, Abandoned Car
 
 https://www.youtube.com/watch?v=_1kXbOOg7W0
 
-Omnisend is the ultimate email & SMS marketing plugin and CRM solution for WooCommerce, and helps more than 150,000 ecommerce stores around the world sell more stuff to more people. Our email marketing platform is designed to help you increase your revenue and effortlessly grow your business. With Omnisend, you can manage your customer relationships, build your email & SMS lists, send targeted campaigns, create automation workflows, and track your results — all from within your WordPress dashboard. Best of all, it's completely free to get started!
+Omnisend is an email & SMS marketing plugin for WooCommerce, used by more than 150,000 ecommerce brands worldwide. Build your email and SMS lists, send targeted campaigns, create automation workflows, and see what each one earned — all from within your WordPress dashboard. Built-in AI writes your copy and builds your segments on every plan, and with Omnisend MCP, your ChatGPT or Claude can do the same from a chat window. Free to start, no credit card needed.
 
 Some of the features of Omnisend include:
 
 **🎉 All-in-one email & SMS marketing solution**
 
-With Omnisend, you can create and send email and SMS campaigns to targeted audiences, send sequential emails, onboard your new customers, and automate your full marketing strategy with a powerful automation visual workflow builder.
-Once your email marketing campaigns are sent, reports with stats like open rate, click rate, and sales made from that specific campaign are ready for you to analyze. You can also track the data like who opened the emails and who clicked, and segment your customers further based on this information.
+Create and send email and SMS campaigns to targeted audiences, onboard new customers with sequential emails, and automate your marketing in a visual workflow builder. Automations are roughly 2% of all email sends but drive close to a third of email revenue, so the pre-built flows are the fastest thing to switch on.
+Once a campaign goes out, you get reports on open rate, click rate, and the sales that campaign generated. You can see who opened and who clicked, then segment further on that behavior.
 
 **📧📱 Email & SMS Campaigns**
 
-* Build beautiful email and SMS campaigns using our intuitive drag-and-drop editor
+* Build email & SMS campaigns in a drag-and-drop editor, with 250+ ecommerce templates to start from
 * Use dynamic content to personalize the experience for your customers
-* Automatically import your store's branding (logos, colors and fonts) into your email marketing messages & popups to save even more time
-* Send or schedule emails and SMS messages at a future date and time, and track your results in real-time
-* Use customer data to segment and target your email marketing campaigns to the right audience at the right time — create segments based on behavior, demographics, purchase history, and more
-* Set up automated campaigns that trigger based on customer behavior: Welcome new subscribers, recover abandoned carts, upsell and cross-sell products, and more
-* Use Omnisend's product recommendation feature to automatically suggest products that your customers are most likely to buy
+* Import your store's branding (logos, colors, and fonts) into your emails and popups automatically with Brand Assets AI
+* Send or schedule emails and SMS for a future date and time, and track your results in real time
+* Segment and target campaigns on behavior, demographics, purchase history, and more
+* Set up campaigns that trigger on customer behavior: welcome new subscribers, recover abandoned carts, upsell and cross-sell
+* Resend to non-openers with a fresh subject line using Campaign Booster
 * Test different subject lines, content, and designs to see what works best for your audience
-* Get insights into your campaigns with detailed reporting and analytics, and see how many people opened, clicked, and converted from your emails
+* Get detailed reporting on how many people opened, clicked, and converted from your emails
 
-**🎉 Automation workflows**
+**⚙️ Automation workflows**
 
-* Build powerful automation workflows with our visual workflow builder
-* Automate your email marketing strategy from welcome emails to abandoned cart reminders and win-back campaigns
-* Trigger automation workflows based on user actions like sign-up, form submission, product purchase, or even inactivity
-* Measure workflow metrics in every step and find where you can do better
-* Use Omnisend's powerful automation workflows to create seamless multi-channel experiences — send emails, SMS, push notifications, and more in a single workflow
-* Automatically sync your email and SMS audiences with Facebook Custom Audiences and Google Ads
-* Use our visual workflow builder to create complex automation workflows that drive conversions and revenue, and trigger campaigns based on behavior, demographics, purchase history, and more
-* Use dynamic content to personalize your email marketing campaigns based on customer data, show different product recommendations, pricing, and messaging to different segments
+* Build powerful automation workflows in a visual builder, no code needed
+* Automate everything from welcome emails to abandoned cart reminders and win-back campaigns
+* Trigger workflows on user actions like sign-up, form submission, purchase, or inactivity
+* Measure metrics at every step and find where you can do better
+* Combine email, SMS, and push notifications in a single workflow
+* Sync your email and SMS audiences with Facebook Custom Audiences and Google Ads
+* Create advanced journeys with split paths, delays, and conditional logic in one automation
+* Use dynamic content to show different product recommendations, pricing, and messaging to different segments
 
 **📱 SMS marketing**
 
-* Set up automated SMS campaigns to engage customers with targeted messaging. Use SMS for order confirmations, shipping updates, and promotions
-* Use customer data to segment and target your SMS campaigns to the right audience at the right time by creating segments based on behavior, demographics, purchase history, and more
-* Use our customizable opt-in forms to collect phone numbers and consent to send SMS messages
-* Get insights into your SMS campaigns with advanced reporting and analytics to see how many people received, clicked, and converted from your messages
+* Set up automated SMS campaigns for order confirmations, shipping updates, and promotions, from $0.007 per message
+* Segment and target SMS on behavior, purchase history, and lifecycle stage
+* Use customizable opt-in forms to collect phone numbers and consent to send SMS messages
+* Stay compliant by default with frequency capping, localized quiet hours, and TCPA-friendly forms
 
-**🎉 Integrated opt-in forms**
+**📝 Integrated opt-in forms**
 
-* Create and use opt-in forms right from Omnisend, and for more advanced forms, use our integrations with popular form builders
-* Use forms with your automation workflows as a trigger and automate your post-form submission
-* Segment your users based on different form submissions or submitted data
+* Create popups, flyouts, embedded forms, and landing pages right from Omnisend
+* Describe the form you want and Forms AI Assistant builds the layout, copy, and design (paid plans)
+* Use forms as automation triggers, and segment contacts by which form they filled out
 
-**🎉 Built-in analytics & dashboards**
+**📊 Built-in analytics & dashboards**
 
-* View your full business insights right from the Omnisend dashboard with graphs, charts, and data widgets
-* Track every email marketing and SMS message and get in-detail metrics
+* View your business insights from the Omnisend dashboard with graphs, charts, and data widgets
+* Track revenue attribution by campaign, automation, and channel, with 18 months of history on Pro
 
-**🤖Omnisend AI**
+**🤖 Omnisend AI — on every plan, free included**
 
-* Instantly generate email copy, subject lines, and preheaders in your brand’s voice
-* Get AI-powered suggestions for grammar, tone, and style improvements
-* Automatically personalize messages based on customer behavior and preferences
+* Generate email copy, subject lines, and preheaders in your brand's voice
+* Get suggestions for grammar, tone, and style while you edit
+* Describe an audience in plain words and AI builds the segment for you
 * Recommend the right products for each shopper using browsing and purchase history
-* Dynamically adapt one campaign to different customer types – no need to create multiples
-* Automatically build segments based on purchase data, engagement, RFM, and more
-* Predict churn and re-engage at-risk customers before they drop off
-* Identify high-value shoppers so you can target them with tailored campaigns
+* Adapt one campaign to different customer types — no need to create multiples
+* Group customers by recency, frequency, and spend with Customer Breakdown
+* Spot who's about to churn and who your highest-value shoppers are
 
-**🎉 Ecommerce integrations**
+**🧠 Omnisend MCP: connect ChatGPT or Claude**
 
-* Integrations: Omnisend integrates with all major ecommerce tools, including Gorgias, Yotpo, Zapier, ShipStation, and 100s more
-* Product recommendations: Use Omnisend's product recommendation feature to automatically suggest products that your customers are most likely to buy
-* Facebook and Google Ads sync: Automatically sync your contact data with Facebook ads or Google Ads to create targeted lookalike audiences
-* Advanced ecommerce reporting: Get insights into your ecommerce performance with detailed reporting and analytics to see how much revenue you generated, what products are selling, and more
+* Connect Omnisend to ChatGPT or Claude, then manage it right from the chat you already use
+* Build segments and draft campaigns straight from the conversation
+* Ask how your campaigns performed, which automations earned the most, and why a number moved
 
-**🎉 Even more features**
+**🛒 Ecommerce integrations**
 
-* Turn your website visitors into subscribers with our website signup forms
-* Push notifications that let you reach all people online who opted in to receive push messages
-* Double opt-in feature for getting quality leads
-* Find out which contacts are becoming unengaged and optimize your email and SMS campaigns accordingly
+* Integrations: Omnisend works with 250+ ecommerce tools, including Gorgias, Yotpo, Zapier, and ShipStation
+* Real-time sync: Customer, order, and product data updates instantly, so your segments are never stale
+* Facebook and Google Ads sync: Send contact data over to build targeted lookalike audiences
+* Ecommerce reporting: See how much revenue you generated and what's actually selling
 
-= 🛡️ FULLY GDPR READY =
+**✨ Even more features**
 
-Omnisend is a self-hosted WordPress plugin. You own your data, and it is protected with the latest security standards. Our platform is fully GDPR compliant, so you can be confident that your customers' data is being collected and used in a responsible way.
+* Turn your website visitors into subscribers with website signup forms
+* Web push notifications to reach everyone online who opted in
+* Double opt-in for better list quality
+* Spot contacts going quiet and adjust your email and SMS before they're gone
 
-= DRIVE ENGAGEMENT WITH OMNISEND =
+= 🔒 FULLY GDPR READY =
 
-Omnisend is an all-in-one email and SMS marketing automation platform designed to help ecommerce businesses drive engagement and increase revenue. Built by a team of experienced developers with a passion for ecommerce, Omnisend has been a top choice for merchants across the globe for over 10 years. Omnisend started in 2014 as an email marketing platform called Soundest. From day one, we made it our priority to put ecommerce marketers at the center of every decision we'd make — and that hasn't changed at all.
+Omnisend is a self-hosted WordPress plugin. You own your data, and it's protected with current security standards. Our plugin is fully GDPR compliant, so you can be confident your customers' data is collected and used responsibly.
+
+= 🎧 FREE 24/7 SUPPORT, IN 6 LANGUAGES =
+
+Live chat and email support on every plan, including free, in English, German, Italian, Spanish, French, and Simplified Chinese. From $400/month you also get a dedicated Account Expert. And there's a Help Center for when you'd rather sort it out yourself.
+
+= 🚀 DRIVE ENGAGEMENT WITH OMNISEND =
+
+Omnisend is an email and SMS marketing automation plugin built for ecommerce from day one. Founded in 2014 as Soundest, it came from a simple observation: mid-sized merchants had the data to personalize, but not the affordable tools. From day one, we put ecommerce marketers at the center of every decision we'd make — and that hasn't changed at all.
 
 Join thousands of happy customers and start driving engagement with Omnisend today. Here's what our customers are saying about us:
 
@@ -133,25 +142,17 @@ https://www.youtube.com/watch?v=uOs_jZRnrJM
 
 https://www.youtube.com/watch?v=iMtrgsN53zw
 
-= NATIVE WOOCOMMERCE INTEGRATION: =
+= WOOCOMMERCE INTEGRATION: =
 
-Omnisend's email marketing & SMS plugin seamlessly integrates with WooCommerce to help you collect leads, create targeted segments, send emails, and grow your email and SMS list.
+Omnisend installs as a WooCommerce plugin, so you can skip the third-party connector and the developer time that usually comes with it. Customer, order, and product data lands in your account in real time, which means you can segment contacts on purchase history, items bought, total spend, how recently they ordered, and send campaigns that match – abandoned cart reminders, post-purchase follow-ups, and replenishment. Product blocks pull live prices and stock from your catalog, so you're never updating an email by hand. Rated 4.8/5 by WooCommerce and WordPress users.
 
 = FORM INTEGRATION: =
 
-Add Omnisend's signup forms to your WordPress site with a few clicks and automatically add new subscribers to your Omnisend account. You can also segment your email marketing & SMS subscribers based on the form they filled out or the page they signed up from.
-
-= WOO COMMERCE INTEGRATION: =
-
-Omnisend's plugin is the perfect tool for WooCommerce users. You can segment your email marketing & SMS contacts based on their purchase history, including items purchased, total spend, and more. You can also send targeted campaigns to customers based on their purchase history, such as abandoned cart reminders and post-purchase follow-ups.
-
-= SMS MARKETING: =
-
-With Omnisend's SMS integration, you can effortlessly send targeted SMS campaigns to your customers. You can segment customers based on their purchase history, website activity, and more.
+Add Omnisend's signup forms to your WordPress site with a few clicks and automatically add new subscribers to your Omnisend account. You can also segment your email marketing and SMS subscribers based on the form they filled out or the page they signed up from.
 
 = GREAT USER EXPERIENCE: =
 
-Omnisend's plugin is intuitive, with a user-friendly interface that lets you create and manage email marketing & SMS campaigns directly from your WordPress dashboard. With Omnisend's plugin, you can take your email & SMS marketing to the next level.
+The plugin has a clean interface that lets you create and manage email and SMS campaigns directly from your WordPress dashboard, with 24/7 live chat if you get stuck.
 
 Ads integrations:
 Drive more traffic to your store with improved targeting and reporting.
@@ -278,9 +279,11 @@ Build workflows based on back-in-stock items and your contact's wishlists.
 * Wishlist Hero
 * Notify Me! Back in Stock Alerts
 
-= SEAMLESS MIGRATION FROM MAILCHIMP, KLAVIYO, & MORE =
+= FREE 5-DAY MIGRATION FROM MAILCHIMP, KLAVIYO, AND MORE =
 
-Omnisend has made migration from other ESPs or CRMs — like [Mailchimp](https://appmarket.omnisend.com/app-details/610b9fc16ea35f00145508fc) and [Klaviyo](https://appmarket.omnisend.com/app-details/637f7872947fea001b601a78) — a seamless experience, thanks to our dedicated migration tools. That's right, just a few clicks and a few minutes, and you'll get your data imported into Omnisend. Switch now from Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and Active Campaign in just minutes.
+Switching is the part everyone dreads, so we do it for you. Give us access and our team rebuilds every list, flow, and template within five days, free — abandoned cart, post-purchase, win-back, and your custom ones. Covers Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and ActiveCampaign.
+
+Prefer to do it yourself? Omnisend has made migration from other ESPs or CRMs — like [Mailchimp](https://appmarket.omnisend.com/app-details/610b9fc16ea35f00145508fc) and [Klaviyo](https://appmarket.omnisend.com/app-details/637f7872947fea001b601a78) — a seamless experience, thanks to our dedicated migration tools. That's right, just a few clicks and a few minutes, and you'll get your data imported into Omnisend. Switch now from Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and Active Campaign in just minutes.
 
 == FAQ ==
 
@@ -302,22 +305,44 @@ We give you stellar support and helpful advice anytime you need it. Check out ou
 = Where can I find Omnisend Terms? =
 Read Omnisend [Terms of Use](https://www.omnisend.com/terms)
 
-= How can I report security bugs?
+= Can I use Omnisend with ChatGPT or Claude? =
+Yes. [Omnisend is in the ChatGPT plugins list and an official connector in Claude's directory](https://www.omnisend.com/ai/mcp/), so there's no custom setup. Once connected, you can ask how campaigns performed, get segment suggestions, and create campaigns from the conversation. Any AI tool that supports MCP can connect using the Omnisend MCP server.
+
+= I'm switching from Mailchimp or Klaviyo. Do I have to move everything myself? =
+No. Give us access and [our team rebuilds your lists, flows, and templates](https://www.omnisend.com/migration/) within five days, free. That includes your custom automations, not just the standard ones. Self-serve migration tools are there if you'd rather do it yourself.
+
+= How can I report security bugs? =
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/omnisend-connect)
 
 == Screenshots ==
 
-1. Build beautiful campaigns using our email templates
-2. Recover sales with pre-built ecommerce workflows
-3. Send email marketing, newsletters & SMS campaigns. Automate your marketing.
-4. Access and use all features on the generous free plan
-5. Grow your email lists with popups incl exit-intent, sign-up forms & spin-to-win
-6. Fast support, available 24/7
-7. Drive revenue round-the-clock with pre-built ecommerce workflows
-8. Actionable insights to help create more personalized messages
-9. Convert more visitors with highly-targeted landing pages
+1. Reports AI and sales performance dashboard
+2. 250+ ecommerce email templates in the campaign builder
+3. Email & SMS marketing so good, it's boring
+4. Omnisend MCP — manage Omnisend from ChatGPT or Claude
+5. Omnisend AI does the boring work on every plan
+6. Popups, forms, and landing pages that grow your list
+7. Sell while you sleep with 20+ pre-built workflows
+8. Reports that show what's selling and what every dollar earned
+9. Award-winning 24/7 human support, plus free 5-day migration
 
 == Changelog ==
+
+= 1.22.7 =
+
+* Removed unused WordPress.org icon asset.
+
+= 1.22.6 =
+
+* Optimized plugin icon for WordPress.org.
+
+= 1.22.5 =
+
+* Restored plugin icon on WordPress.org.
+
+= 1.22.4 =
+
+* Updated WordPress.org listing: description, FAQ, screenshots and plugin icon.
 
 = 1.22.3 =
 
