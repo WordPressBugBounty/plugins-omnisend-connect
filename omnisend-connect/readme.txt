@@ -5,7 +5,7 @@ Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22.7
+Stable tag: 1.22.8
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -98,15 +98,15 @@ Once a campaign goes out, you get reports on open rate, click rate, and the sale
 * Double opt-in for better list quality
 * Spot contacts going quiet and adjust your email and SMS before they're gone
 
-= 🔒 FULLY GDPR READY =
+= 🔒 Fully GDPR ready =
 
 Omnisend is a self-hosted WordPress plugin. You own your data, and it's protected with current security standards. Our plugin is fully GDPR compliant, so you can be confident your customers' data is collected and used responsibly.
 
-= 🎧 FREE 24/7 SUPPORT, IN 6 LANGUAGES =
+= 🎧 Free 24/7 support, in 6 languages =
 
 Live chat and email support on every plan, including free, in English, German, Italian, Spanish, French, and Simplified Chinese. From $400/month you also get a dedicated Account Expert. And there's a Help Center for when you'd rather sort it out yourself.
 
-= 🚀 DRIVE ENGAGEMENT WITH OMNISEND =
+= 🚀 Drive engagement with Omnisend =
 
 Omnisend is an email and SMS marketing automation plugin built for ecommerce from day one. Founded in 2014 as Soundest, it came from a simple observation: mid-sized merchants had the data to personalize, but not the affordable tools. From day one, we put ecommerce marketers at the center of every decision we'd make — and that hasn't changed at all.
 
@@ -142,15 +142,15 @@ https://www.youtube.com/watch?v=uOs_jZRnrJM
 
 https://www.youtube.com/watch?v=iMtrgsN53zw
 
-= WOOCOMMERCE INTEGRATION: =
+= WooCommerce integration: =
 
-Omnisend installs as a WooCommerce plugin, so you can skip the third-party connector and the developer time that usually comes with it. Customer, order, and product data lands in your account in real time, which means you can segment contacts on purchase history, items bought, total spend, how recently they ordered, and send campaigns that match – abandoned cart reminders, post-purchase follow-ups, and replenishment. Product blocks pull live prices and stock from your catalog, so you're never updating an email by hand. Rated 4.8/5 by WooCommerce and WordPress users.
+Omnisend installs as a WooCommerce plugin, so you can skip the third-party connector and the developer time that usually comes with it. Customer, order, and product data lands in your account in real time, which means you can segment contacts on purchase history, items bought, total spend, how recently they ordered, and send campaigns that match – abandoned cart reminders, post-purchase follow-ups, and replenishment. Product blocks pull live prices and stock from your catalog, so you're never updating an email by hand.
 
-= FORM INTEGRATION: =
+= Form integration: =
 
 Add Omnisend's signup forms to your WordPress site with a few clicks and automatically add new subscribers to your Omnisend account. You can also segment your email marketing and SMS subscribers based on the form they filled out or the page they signed up from.
 
-= GREAT USER EXPERIENCE: =
+= Great user experience: =
 
 The plugin has a clean interface that lets you create and manage email and SMS campaigns directly from your WordPress dashboard, with 24/7 live chat if you get stuck.
 
@@ -279,7 +279,7 @@ Build workflows based on back-in-stock items and your contact's wishlists.
 * Wishlist Hero
 * Notify Me! Back in Stock Alerts
 
-= FREE 5-DAY MIGRATION FROM MAILCHIMP, KLAVIYO, AND MORE =
+= Free 5-day migration from Mailchimp, Klaviyo, and more =
 
 Switching is the part everyone dreads, so we do it for you. Give us access and our team rebuilds every list, flow, and template within five days, free — abandoned cart, post-purchase, win-back, and your custom ones. Covers Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and ActiveCampaign.
 
@@ -327,6 +327,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Award-winning 24/7 human support, plus free 5-day migration
 
 == Changelog ==
+
+= 1.22.8 =
+
+* Updated plugin description headings.
 
 = 1.22.7 =
 
