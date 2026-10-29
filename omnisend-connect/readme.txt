@@ -5,7 +5,7 @@ Tags: Email Marketing, SMS, Marketing, Newsletter, WooCommerce
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22.8
+Stable tag: 1.22.9
 License: GPLv3 or later License
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -283,7 +283,7 @@ Build workflows based on back-in-stock items and your contact's wishlists.
 
 Switching is the part everyone dreads, so we do it for you. Give us access and our team rebuilds every list, flow, and template within five days, free — abandoned cart, post-purchase, win-back, and your custom ones. Covers Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and ActiveCampaign.
 
-Prefer to do it yourself? Omnisend has made migration from other ESPs or CRMs — like [Mailchimp](https://appmarket.omnisend.com/app-details/610b9fc16ea35f00145508fc) and [Klaviyo](https://appmarket.omnisend.com/app-details/637f7872947fea001b601a78) — a seamless experience, thanks to our dedicated migration tools. That's right, just a few clicks and a few minutes, and you'll get your data imported into Omnisend. Switch now from Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and Active Campaign in just minutes.
+Prefer to do it yourself? Omnisend has made migration from other ESPs or CRMs — like [Mailchimp](https://app.omnisend.com/apps/610b9fc16ea35f00145508fc) and [Klaviyo](https://app.omnisend.com/apps/637f7872947fea001b601a78) — a seamless experience, thanks to our dedicated migration tools. That's right, just a few clicks and a few minutes, and you'll get your data imported into Omnisend. Switch now from Klaviyo, Mailchimp, ConvertKit, MailerLite, Drip and Active Campaign in just minutes.
 
 == FAQ ==
 
@@ -327,6 +327,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 9. Award-winning 24/7 human support, plus free 5-day migration
 
 == Changelog ==
+
+= 1.22.9 =
+
+* Fixed "Select another store" link to continue connecting the store after switching Omnisend stores.
 
 = 1.22.8 =
 

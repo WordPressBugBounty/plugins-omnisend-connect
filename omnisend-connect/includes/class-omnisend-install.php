@@ -32,6 +32,14 @@ class Omnisend_Install {
 		return OMNISEND_LOGIN_URL . '?' . http_build_query( $login_url_params );
 	}
 
+	public static function get_switch_store_url() {
+		$switch_store_url_params = array(
+			'url' => '/' . self::generate_install_url(),
+		);
+
+		return OMNISEND_SWITCH_BRANDS_URL . '?' . http_build_query( $switch_store_url_params );
+	}
+
 	public static function notify_about_plugin_activation() {
 		$brand_id = get_option( 'omnisend_account_id', null );
 		if ( ! $brand_id ) {

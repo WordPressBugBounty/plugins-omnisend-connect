@@ -22,7 +22,7 @@ class Omnisend_Connection_Error {
 				$this->message = 'We couldn’t connect your account. Give it another try.';
 				break;
 			case self::BRAND_ALREADY_LINKED:
-				$switch_url    = OMNISEND_SWITCH_BRANDS_URL . '?url=' . admin_url( 'admin.php?page=' . OMNISEND_SETTINGS_PAGE );
+				$switch_url    = esc_url( Omnisend_Install::get_switch_store_url() );
 				$this->message = 'This Omnisend store is already connected. <a id="connection-error-switch-brand" target="_self" href="' . $switch_url . '">Select another store from your account</a> and try again.';
 				break;
 			case self::SHOP_ALREADY_LINKED:
