@@ -34,39 +34,66 @@ function omnisend_rebuild_cart() {
 		exit;
 	}
 
-	$woocommerce->cart->empty_cart( true );
-	$woocommerce->cart->get_cart();
-
 	// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
 	$omni_cart = json_decode( base64_decode( $encoded_omni_cart ), true );
+	if ( ! is_array( $omni_cart ) || empty( $omni_cart['products'] ) || ! is_array( $omni_cart['products'] ) ) {
+		exit;
+	}
 
-	$cart_products = $omni_cart['products'];
+	// Validate against an empty cart, but keep the visitor's cart if no item is added.
+	$previous_cart    = $woocommerce->cart->get_cart();
+	$previous_coupons = $woocommerce->cart->get_applied_coupons();
+	$woocommerce->cart->set_cart_contents( array() );
+	$woocommerce->cart->set_applied_coupons( array() );
+	$items_added = false;
 
-	foreach ( $cart_products as $product ) {
-		if ( isset( $product['woosb_ids'] ) ) {
-			$_REQUEST['woosb_ids'] = $product['woosb_ids'];
+	foreach ( $omni_cart['products'] as $product ) {
+		if ( ! is_array( $product ) ) {
+			continue;
 		}
-		if ( isset( $product['wooco_ids'] ) ) {
-			$_REQUEST['wooco_ids'] = $product['wooco_ids'];
+
+		$product_id   = absint( $product['product_id'] ?? 0 );
+		$quantity     = wc_stock_amount( $product['quantity'] ?? 0 );
+		$variation_id = absint( $product['variation_id'] ?? 0 );
+		$variation    = isset( $product['variation'] ) && is_array( $product['variation'] ) ? wc_clean( $product['variation'] ) : array();
+
+		if ( ! $product_id || $quantity <= 0 ) {
+			continue;
 		}
 
-		$cart_item_data = array();
-
-		foreach ( $product as $key => $value ) {
-			if ( ! in_array( $key, array( 'product_id', 'quantity', 'variation_id', 'variation' ), true ) ) {
-				$cart_item_data[ $key ] = $value;
+		// WPC Product Bundles/Composite read bundle contents from the request and validate them in woocommerce_add_to_cart_validation.
+		// Pass raw values: sanitize_text_field strips %-encoded octets and would corrupt the id/key/qty/attrs format; the plugins clean the value themselves.
+		unset( $_REQUEST['woosb_ids'], $_REQUEST['wooco_ids'] );
+		foreach ( array( 'woosb_ids', 'wooco_ids' ) as $bundle_key ) {
+			if ( isset( $product[ $bundle_key ] ) && is_string( $product[ $bundle_key ] ) ) {
+				$_REQUEST[ $bundle_key ] = $product[ $bundle_key ];
 			}
 		}
 
-		$cart_item_data = apply_filters( 'omnisend_recover_cart_item_data', $cart_item_data, $product );
+		$cart_item_data = apply_filters( 'omnisend_recover_cart_item_data', array(), $product );
+		if ( ! is_array( $cart_item_data ) ) {
+			$cart_item_data = array();
+		}
 
-		$woocommerce->cart->add_to_cart(
-			$product['product_id'],
-			$product['quantity'],
-			$product['variation_id'],
-			$product['variation'],
-			$cart_item_data,
-		);
+		if ( ! apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variation, $cart_item_data ) ) {
+			continue;
+		}
+
+		if ( $woocommerce->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation, $cart_item_data ) ) {
+			$items_added = true;
+		}
+	}
+
+	unset( $_REQUEST['woosb_ids'], $_REQUEST['wooco_ids'] );
+
+	if ( $items_added ) {
+		$recovered_cart = $woocommerce->cart->get_cart();
+		$woocommerce->cart->empty_cart( false );
+		$woocommerce->cart->set_cart_contents( $recovered_cart );
+		$woocommerce->cart->calculate_totals();
+	} else {
+		$woocommerce->cart->set_cart_contents( $previous_cart );
+		$woocommerce->cart->set_applied_coupons( $previous_coupons );
 	}
 
 	$redirect_url = wc_get_cart_url();

@@ -316,15 +316,21 @@ function omnisend_detect_environment_changes() {
 
 add_action( 'plugins_loaded', 'omnisend_detect_domain_change' );
 function omnisend_detect_domain_change() {
+	if ( ! is_admin() || wp_doing_ajax() ) {
+		return;
+	}
+
 	$connected_domain_host = Omnisend_Helper::get_domain( get_option( 'omnisend_connected_domain' ) );
-	$current_domain        = home_url();
+	$current_domain        = get_option( 'home' );
 	$current_domain_host   = Omnisend_Helper::get_domain( $current_domain );
+
+	if ( ! update_option( 'omnisend_connected_domain', $current_domain ) ) {
+		return;
+	}
 
 	if ( $connected_domain_host && $connected_domain_host !== $current_domain_host ) {
 		Omnisend_Logger::info( "detected site domain change $connected_domain_host -> $current_domain_host" );
 	}
-
-	update_option( 'omnisend_connected_domain', $current_domain );
 }
 
 add_action( 'plugins_loaded', 'omnisend_detect_plugin_updates' );
@@ -338,10 +344,11 @@ function omnisend_detect_plugin_updates() {
 		return;
 	}
 
-	if ( $omnisend_plugin_version != $version_db ) {
-		update_option( 'omnisend_plugin_version', $omnisend_plugin_version );
-		Omnisend_Logger::info( "Omnisend plugin updated - version db: $version_db  -> plugin version: $omnisend_plugin_version" );
+	if ( $omnisend_plugin_version == $version_db || ! update_option( 'omnisend_plugin_version', $omnisend_plugin_version ) ) {
+		return;
 	}
+
+	Omnisend_Logger::info( "Omnisend plugin updated - version db: $version_db  -> plugin version: $omnisend_plugin_version" );
 
 	if ( version_compare( $version_db, $omnisend_plugin_version, '<' ) ) {
 		wp_schedule_single_event( time() + 60, 'omnisend_plugin_updated', array( $version_db, $omnisend_plugin_version ) );
@@ -353,8 +360,7 @@ function detect_omnisend_wordpress_updates() {
 	$omnisend_wordpress_version_db = get_option( 'omnisend_wp_version', null );
 	$wordpress_version             = get_bloginfo( 'version' );
 
-	if ( $omnisend_wordpress_version_db != $wordpress_version ) {
-		update_option( 'omnisend_wp_version', $wordpress_version );
+	if ( $omnisend_wordpress_version_db != $wordpress_version && update_option( 'omnisend_wp_version', $wordpress_version ) ) {
 		Omnisend_Logger::info( "WordPress version updated $wordpress_version" );
 		do_action( 'omnisend_wordpress_updated' );
 	}

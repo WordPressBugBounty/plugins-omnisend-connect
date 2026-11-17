@@ -93,7 +93,11 @@ class Omnisend_Contact_Resolver {
 		$api_url     = OMNISEND_API_URL . '/api/contacts?email=' . rawurldecode( $email );
 		$curl_result = Omnisend_Helper::omnisend_api( $api_url, 'GET' );
 		if ( $curl_result['code'] < 200 || $curl_result['code'] >= 300 ) {
-			Omnisend_Logger::log( 'warn', 'contacts', $api_url, 'Unable to resolve contactId from email, code: ' . $curl_result['code'] );
+			$log_transient = 'omnisend_contact_resolve_failed_' . $curl_result['code'];
+			if ( ! get_transient( $log_transient ) ) {
+				set_transient( $log_transient, 1, HOUR_IN_SECONDS );
+				Omnisend_Logger::log( 'warn', 'contacts', $api_url, 'Unable to resolve contactId from email, code: ' . $curl_result['code'] );
+			}
 			return null;
 		}
 
