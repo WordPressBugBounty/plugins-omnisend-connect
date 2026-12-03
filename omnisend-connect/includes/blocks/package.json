@@ -7,7 +7,7 @@
 	"scripts": {
 		"build": "wp-scripts build",
 		"format": "wp-scripts format",
-		"lint": "wp-scripts lint-js",
+		"lint": "eslint . --ignore-pattern build/",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"start": "wp-scripts start",
@@ -21,9 +21,10 @@
 	"devDependencies": {
 		"@woocommerce/dependency-extraction-webpack-plugin": "^2.2.0",
 		"@woocommerce/eslint-plugin": "^2.2.0",
-		"@wordpress/env": "^10.36.0",
+		"@wordpress/env": "^12.2.0",
 		"@wordpress/prettier-config": "^2.25.13",
-		"@wordpress/scripts": "^31.1.0",
+		"@wordpress/scripts": "^35.0.0",
+		"eslint": "^8.57.1",
 		"prettier": "npm:wp-prettier@^2.6.2"
 	},
 	"overrides": {
@@ -39,6 +40,11 @@
 		"minimatch@^3": "^3.1.5",
 		"qs": "^6.16.0",
 		"serialize-javascript": "^7.0.5",
-		"uuid": "^11.1.1"
+		"uuid": "^11.1.1",
+		"markdown-it": "^14.3.3",
+		"isomorphic-git": "^1.38.6",
+		"@wordpress/env": {
+			"js-yaml": "^3.15.2"
+		}
 	}
 }

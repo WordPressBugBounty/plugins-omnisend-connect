@@ -55,10 +55,31 @@ function omnisend_rebuild_cart() {
 		$product_id   = absint( $product['product_id'] ?? 0 );
 		$quantity     = wc_stock_amount( $product['quantity'] ?? 0 );
 		$variation_id = absint( $product['variation_id'] ?? 0 );
-		$variation    = isset( $product['variation'] ) && is_array( $product['variation'] ) ? wc_clean( $product['variation'] ) : array();
+		$variation    = array();
 
 		if ( ! $product_id || $quantity <= 0 ) {
 			continue;
+		}
+
+		$cart_product = wc_get_product( $variation_id ? $variation_id : $product_id );
+		if ( $cart_product && $cart_product->is_type( 'variation' ) && isset( $product['variation'] ) && is_array( $product['variation'] ) ) {
+			$parent_product       = wc_get_product( $cart_product->get_parent_id() );
+			$variation_attributes = wc_get_product_variation_attributes( $cart_product->get_id() );
+			foreach ( $parent_product ? $parent_product->get_attributes() : array() as $attribute ) {
+				$attribute_key = 'attribute_' . sanitize_title( $attribute->get_name() );
+				if ( ! $attribute->get_variation() || ! isset( $product['variation'][ $attribute_key ] ) || ! is_scalar( $product['variation'][ $attribute_key ] ) ) {
+					continue;
+				}
+
+				$value       = (string) $product['variation'][ $attribute_key ];
+				$value       = $attribute->is_taxonomy() ? sanitize_title( $value ) : html_entity_decode( wc_clean( $value ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+				$valid_value = $variation_attributes[ $attribute_key ] ?? '';
+
+				// An empty valid value is an "Any" attribute, which accepts any of the parent's own options.
+				if ( $valid_value === $value || ( '' === $valid_value && in_array( $value, $attribute->get_slugs(), true ) ) ) {
+					$variation[ $attribute_key ] = $value;
+				}
+			}
 		}
 
 		// WPC Product Bundles/Composite read bundle contents from the request and validate them in woocommerce_add_to_cart_validation.

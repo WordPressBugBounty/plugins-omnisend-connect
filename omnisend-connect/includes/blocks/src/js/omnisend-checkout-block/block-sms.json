@@ -1,5 +1,5 @@
 {
-	"apiVersion": 2,
+	"apiVersion": 3,
 	"name": "omnisend/checkout-sms-block",
 	"version": "2.0.0",
 	"title": "Omnisend sms subscriber checkbox",
